@@ -1,0 +1,190 @@
+{
+  "name": "Smart Enquiry Capture",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "Smart Enquiry Capture",
+        "formDescription": " Submit your details and we will get back to you.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Customer Name"
+            },
+            {
+              "fieldLabel": "Email Address",
+              "fieldType": "email"
+            },
+            {
+              "fieldLabel": "Enquiry Message",
+              "fieldType": "textarea"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.6,
+      "position": [
+        0,
+        0
+      ],
+      "id": "6cadcb92-d791-496b-abdd-0b444d89b45e",
+      "name": "On form submission",
+      "webhookId": "29db6846-71b5-4cdc-be5c-fa3285e98833",
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1QBzrlKWzujWFigkmUoBjwGV5difbpI0Z9_ywqPmWAIY",
+          "mode": "list",
+          "cachedResultName": "Smart Enquiry Database.",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1QBzrlKWzujWFigkmUoBjwGV5difbpI0Z9_ywqPmWAIY/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Enquiries",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1QBzrlKWzujWFigkmUoBjwGV5difbpI0Z9_ywqPmWAIY/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Full Name": "={{ $json[\"Customer Name\"] }}",
+            "Email Address": "=\t{{ $json[\"Email Address\"] }}",
+            "Enquiry Message": "={{ $json[\"Enquiry Message\"] }}",
+            "Submitted At": "={{ $json[\"submittedAt\"] }}"
+          },
+          "matchingColumns": [
+            "fullname"
+          ],
+          "schema": [
+            {
+              "id": "Full Name",
+              "displayName": "Full Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Email Address",
+              "displayName": "Email Address",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Enquiry Message",
+              "displayName": "Enquiry Message",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Submitted At",
+              "displayName": "Submitted At",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        224,
+        0
+      ],
+      "id": "33935625-f9cf-4da8-8136-4f5247055c00",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "L4cAqh4MQ7iaJ6gt",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "sender email",
+        "subject": "=New Customer Enquiry Received",
+        "emailType": "text",
+        "message": "=New customer enquiry received!\n\nCustomer Name: {{ $('On form submission').item.json['Customer Name'] }}\n\nEmail Address: {{ $('On form submission').item.json['Email Address'] }}\n\nEnquiry:\n{{ $('On form submission').item.json['Enquiry Message'] }}\n\nSubmitted At: {{ $('On form submission').item.json['submittedAt'] }}\n\nPlease follow up with this customer.",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        448,
+        0
+      ],
+      "id": "5f494818-0778-4068-9f6e-21a6552c83d1",
+      "name": "Send a message",
+      "webhookId": "33989b4c-bb33-4f7a-a7b6-8aa7d0f8637a",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "p7o4S97xapIvX4v4",
+          "name": "Gmail account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "3f1ab414-6641-4130-b230-7bdeeda46356",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "44bd1aa4f91601a23addc4f900de9de307bc4809c4ac5a164ca683334f6369aa"
+  },
+  "nodeGroups": [],
+  "id": "MASmOkRfhavEnnBR",
+  "tags": []
+}
