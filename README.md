@@ -64,6 +64,20 @@ Credentials, API keys, OAuth client secrets and personal customer information ar
 - Mapping data between workflow nodes
 - Testing and deploying automated workflows
 
+## 📸 Project Screenshots
+
+### Workflow Overview
+![Workflow Overview](screenshots/workflow-overview.png)
+
+### Enquiry Form
+![Enquiry Form](screenshots/enquiry-form.png)
+
+### Google Sheets Integration
+![Google Sheets](screenshots/google-sheets.png)
+
+### Gmail Notification
+![Gmail Notification](screenshots/gmail-notification.png)
+
 ## 👩‍💻 Author
 
 **Rahmath Unissa**
